@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Card Vault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.png" class="logo">
+    <h2>Card Vault</h2>
+  </div>
+</header>
+<div class="search-wrapper">
+  <div class="search-bar">
+    <input
+      type="text"
+      id="vaultSearch"
+      placeholder="Search by name or company..."
+      onkeydown="if(event.key==='Enter') searchVault()"
+    />
+    <button onclick="searchVault()">Search</button>
+  <span id="searchCount"></span>
+  </div>
+</div>
+<div class="vault-layout">
+  
+  <!-- LEFT GRID -->
+  <div class="cards-grid" id="cardsGrid"></div>
+
+  <!-- RIGHT DETAIL VIEW -->
+  <div class="card-viewer" id="cardViewer">
+    <div class="empty-state">
+    <div class="empty-icon">📇</div>
+    <h3>Select a card</h3>
+    <p>Click any card on the left to view details</p>
+  </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+loadCardVault();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>NMDC Visiting Card Scanner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo-container">
+
+            <img src="logo.png" class="logo">
+
+            <h2>NMDC Visiting Card Scanner</h2>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN SECTION -->
+    <div class="scanner-grid">
+
+  <!-- Upload Card -->
+  <div class="scanner-card">
+    <h3>Upload Visiting Card Images</h3>
+
+    <label class="upload-box" for="cardImages">
+      <input
+        type="file"
+        id="cardImages"
+        name="images"
+        multiple
+        accept="image/*"
+        hidden
+        onchange="previewUploadImages(); validateImageCount()"
+      >
+      <span id="uploadText">📁 Click to upload image/images </span>
+    </label>
+    <div id="uploadPreview"></div>
+    <br>
+    <button onclick="uploadImages()" class="btn">
+      Upload & Scan
+    </button>
+  </div>
+
+  <!-- Camera Card -->
+  <div class="scanner-card">
+    <h3>Scan Visiting Card Using Camera</h3>
+
+    <button onclick="startCamera()" class="btn">
+      Open Camera
+    </button>
+
+    <br><br>
+
+    <video id="video" autoplay></video>
+
+    <br><br>
+
+    <button onclick="capturePhoto()" class="btn">
+      Capture Image
+    </button>
+
+    <button onclick="processCapturedImages()" class="btn">
+      Process Card
+    </button>
+
+    <br><br>
+
+    <div id="previewImages"></div>
+    <canvas id="canvas" style="display:none;"></canvas>
+  </div>
+
+</div>
+
+<h3>Extracted Details</h3>
+<pre id="result"></pre>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© NMDC Collaboration System</p>
+
+        <p>Email: support@nmdc.com</p>
+
+        <p>Phone: +91 9876543210</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
